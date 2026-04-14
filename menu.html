@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cantina Chichilo · Menú</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#FDFAF4;color:#1C1208}
+nav{background:#FDFAF4;border-bottom:3px solid #C8102E;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.bandiera{display:flex;height:28px;width:10px;flex-direction:column;overflow:hidden;border-radius:1px}
+.bandiera span{flex:1}
+.logo-text-main{font-size:18px;letter-spacing:4px;text-transform:uppercase;color:#1C1208}
+.logo-text-sub{font-size:9px;letter-spacing:5px;color:#6B5A45;font-style:italic;margin-top:2px}
+.nav-links{display:flex}
+.nav-link{padding:0 16px;height:68px;display:flex;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B5A45;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;font-family:'Georgia',serif;transition:all .15s;text-decoration:none}
+.nav-link:hover{color:#C8102E}
+.nav-link.active{color:#C8102E;border-bottom-color:#C8102E}
+.nav-cta{background:#C8102E;color:#FDFAF4;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#009246;margin-bottom:10px;font-style:italic}
+.sec-title{font-size:38px;font-weight:400;color:#1C1208;margin-bottom:6px}
+.sec-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 40px}
+.sec-rule-line{width:40px;height:1px;background:#DDD0B8}
+.sec-rule-text{font-size:16px;color:#C8102E}
+.menu-header{background:#1C1208;padding:52px 48px 40px;text-align:center;border-bottom:3px solid #C8102E}
+.menu-tabs{background:#FDFAF4;border-bottom:1px solid #DDD0B8;display:flex;justify-content:center}
+.menu-tab{padding:16px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#6B5A45;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;font-family:'Georgia',serif;background:none;border-left:none;border-right:none;border-top:none;transition:all .15s}
+.menu-tab.active,.menu-tab:hover{color:#C8102E;border-bottom-color:#C8102E}
+.menu-body{padding:48px;background:#FDFAF4}
+.menu-list{max-width:680px;margin:0 auto}
+.menu-nota{text-align:center;font-size:13px;color:#6B5A45;font-style:italic;margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid #DDD0B8}
+.menu-entry{display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #F0E8D5}
+.menu-entry:last-child{border-bottom:none}
+.me-left{flex:1}
+.me-name{font-size:15px;color:#1C1208;margin-bottom:4px}
+.me-badge{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#FDFAF4;background:#C8102E;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.me-badge.verde{background:#009246}
+.me-desc{font-size:12px;color:#6B5A45;font-style:italic}
+.me-dots{flex:1;border-bottom:1px dotted #DDD0B8;margin:0 16px;position:relative;bottom:4px;min-width:20px}
+footer{background:#1C1208;border-top:3px solid #C8102E;padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#3d2e1e}
+footer span{font-size:11px;color:#C8102E;font-style:italic}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="bandiera">
+      <span style="background:#009246"></span>
+      <span style="background:#FDFAF4;border-top:1px solid #DDD0B8;border-bottom:1px solid #DDD0B8"></span>
+      <span style="background:#C8102E"></span>
+    </div>
+    <div>
+      <div class="logo-text-main">Cantina Chichilo</div>
+      <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="inicio.html">Inicio</a>
+    <a class="nav-link active" href="menu.html">Menú</a>
+    <a class="nav-link" href="reservas.html">Reservas</a>
+    <a class="nav-link" href="historia.html">Historia</a>
+    <a class="nav-link" href="galeria.html">Galería</a>
+    <a class="nav-link" href="contacto.html">Contacto</a>
+  </div>
+  <a class="nav-cta" href="reservas.html">Reservar mesa</a>
+</nav>
+
+<div class="menu-header">
+  <div class="eyebrow" style="color:#9C8870">La nostra cucina</div>
+  <div class="sec-title" style="color:#FDFAF4">La Carta</div>
+  <div class="sec-rule"><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div><div class="sec-rule-text">✦</div><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div></div>
+</div>
+
+<div class="menu-tabs">
+  <button class="menu-tab active" onclick="showTab('entradas',this)">Entradas</button>
+  <button class="menu-tab" onclick="showTab('pastas',this)">Pastas</button>
+  <button class="menu-tab" onclick="showTab('segundos',this)">Pescados y carnes</button>
+  <button class="menu-tab" onclick="showTab('postres',this)">Postres</button>
+</div>
+
+<div class="menu-body">
+  <div class="menu-list">
+    <p class="menu-nota">Todo se prepara con ingredientes frescos del día. La pasta se amasa en el momento.</p>
+
+    <div id="tab-entradas">
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Caracoles a la bordaleza <span class="me-badge">Firma</span></div><div class="me-desc">El plato emblema de la cantina</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Ranas a la provenzal</div><div class="me-desc">Con ajo, perejil y limón, salteadas a la perfección</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Mondongo a la italiana</div><div class="me-desc">Cocción lenta con verduras y especias italianas</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Riñones al vino blanco</div><div class="me-desc">Tiernos, en salsa de vino blanco con hierbas</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Rabas a la Calabria</div><div class="me-desc">Estilo calabrés, con peperoncino y limón</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Picada italiana del mostrador <span class="me-badge verde">Del día</span></div><div class="me-desc">Usted elige los gustos de nuestra selección</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Gambas al ajillo</div><div class="me-desc">Gambas frescas con aceite, ajo y guindilla</div></div><div class="me-dots"></div></div>
+    </div>
+
+    <div id="tab-pastas" style="display:none">
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Fusiles al fierrito <span class="me-badge verde">Artesanal</span></div><div class="me-desc">Pasta amasada a mano, técnica calabresa tradicional</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Tallarines al verdeo con longaniza</div><div class="me-desc">Longaniza de Reggio Calabria, Italia</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Fusiles con brócolis, anchoas, garbanzos y hongos</div><div class="me-desc">Combinación calabresa de la casa</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Sorrentinos de mozzarella y jamón <span class="me-badge verde">Caseros</span></div><div class="me-desc">Pasta rellena fresca, elaborada cada día</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Calamarettis a la scarpetta</div><div class="me-desc">Con pan, ajo y aceite de oliva</div></div><div class="me-dots"></div></div>
+    </div>
+
+    <div id="tab-segundos" style="display:none">
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Paella Chichilo</div><div class="me-desc">Con la selección de mariscos frescos del día</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Merluza al ajillo</div><div class="me-desc">Con aceite de oliva, ajo y perejil fresco</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Gambas al ajillo</div><div class="me-desc">Gambas frescas con aceite, ajo y guindilla</div></div><div class="me-dots"></div></div>
+    </div>
+
+    <div id="tab-postres" style="display:none">
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Tiramisú calabrés <span class="me-badge">Firma</span></div><div class="me-desc">La versión familiar de Chichilo, receta de la nonna</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Postre La Chicholina</div><div class="me-desc">Creación exclusiva de la casa</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Postre Mateo</div><div class="me-desc">Dulce familiar con historia</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Flan casero de puro huevo</div><div class="me-desc">Con dulce de leche y crema, receta artesanal</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Kinotos en almíbar caseros</div><div class="me-desc">Elaborados en el local</div></div><div class="me-dots"></div></div>
+      <div class="menu-entry"><div class="me-left"><div class="me-name">Cerezas flambé con helado de americana</div><div class="me-desc">Servidas al momento, con fuego a la vista</div></div><div class="me-dots"></div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© Cantina Chichilo de Buenos Aires · 1956 — 2025</p>
+  <span>Una familia para servirlo ✦</span>
+</footer>
+
+<script>
+function showTab(tab, btn) {
+  ['entradas','pastas','segundos','postres'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

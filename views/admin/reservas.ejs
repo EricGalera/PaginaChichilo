@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/flash") %>
+  <% const statusOptions =
+    typeof reservationStatuses !== "undefined" && Array.isArray(reservationStatuses)
+      ? reservationStatuses
+      : [
+          { value: "pendiente", label: "Pendiente" },
+          { value: "concretada", label: "Concretada" }
+        ]; %>
+  <%- include("panel-header", {
+    activeSection: "reservas",
+    description: "En esta sección podés revisar las reservas guardadas y actualizar su estado cuando ya fueron concretadas.",
+    title: "Reservas del sitio"
+  }) %>
+
+  <section class="admin-wrap">
+    <section class="admin-section admin-section-full">
+      <div class="section-header">
+        <h2>Reservas guardadas</h2>
+        <p>Estos datos salen de la tabla <strong>reservas</strong>.</p>
+      </div>
+
+      <% if (reservations.length === 0) { %>
+        <div class="empty-state">Todavía no hay reservas registradas.</div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="reservation-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Fecha</th>
+                <th>Servicio</th>
+                <th>Personas</th>
+                <th>Notas</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% reservations.forEach((reservation) => { %>
+                <tr>
+                  <td><%= reservation.nombre_completo %></td>
+                  <td><%= reservation.telefono %></td>
+                  <td><%= reservation.correo || "-" %></td>
+                  <td><%= reservation.fecha_reserva %></td>
+                  <td><%= reservation.tipo_servicio %></td>
+                  <td><%= reservation.cantidad_personas %></td>
+                  <td><%= reservation.notas || "-" %></td>
+                  <td>
+                    <div class="reservation-status-cell">
+                      <span class="status-pill <%= reservation.estado === 'concretada' ? 'status-pill-complete' : '' %>">
+                        <%= reservation.estado %>
+                      </span>
+
+                      <form
+                        class="reservation-status-form"
+                        action="/galera/reservas/<%= reservation.id %>/estado"
+                        method="post"
+                      >
+                        <select name="status" class="status-select" aria-label="Estado de la reserva">
+                          <% statusOptions.forEach((statusOption) => { %>
+                            <option
+                              value="<%= statusOption.value %>"
+                              <%= reservation.estado === statusOption.value ? "selected" : "" %>
+                            >
+                              <%= statusOption.label %>
+                            </option>
+                          <% }) %>
+                        </select>
+
+                        <button type="submit" class="btn-verde small-btn">Actualizar</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </section>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

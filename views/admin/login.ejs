@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/flash") %>
+
+  <section class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="eyebrow">Acceso privado</div>
+      <h1>Ingresar al panel admin</h1>
+      <p>Esta entrada no aparece en la navegación pública del sitio.</p>
+
+      <form class="admin-login-form" action="/galera/login" method="post">
+        <label for="username">Usuario</label>
+        <input id="username" name="username" type="text" placeholder="Ingresá tu usuario" autocomplete="username" required>
+
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" placeholder="Ingresá tu contraseña" autocomplete="current-password" required>
+
+        <button class="btn-red" type="submit">Entrar al panel</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

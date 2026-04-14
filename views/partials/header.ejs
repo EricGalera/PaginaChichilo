@@ -1,0 +1,30 @@
+<nav class="main-nav">
+  <div class="logo-wrap">
+    <div class="bandiera">
+      <span class="verde"></span>
+      <span class="bianco"></span>
+      <span class="rosso"></span>
+    </div>
+    <div>
+      <div class="logo-text-main">Cantina Chichilo</div>
+      <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a class="nav-link <%= currentPage === 'inicio' ? 'active' : '' %>" href="/inicio.html">Inicio</a>
+    <a class="nav-link <%= currentPage === 'menu' ? 'active' : '' %>" href="/menu.html">Menú</a>
+    <a class="nav-link <%= currentPage === 'reservas' ? 'active' : '' %>" href="/reservas.html">Reservas</a>
+    <a class="nav-link <%= currentPage === 'historia' ? 'active' : '' %>" href="/historia.html">Historia</a>
+    <a class="nav-link <%= currentPage === 'galeria' ? 'active' : '' %>" href="/galeria.html">Galería</a>
+    <a class="nav-link <%= currentPage === 'contacto' ? 'active' : '' %>" href="/contacto.html">Contacto</a>
+  </div>
+
+  <div class="nav-actions">
+    <% if (adminSession && currentPage) { %>
+      <a class="nav-admin-link" href="/galera/panel">Volver al panel</a>
+    <% } %>
+
+    <a class="nav-cta" href="/reservas.html">Reservar mesa</a>
+  </div>
+</nav>

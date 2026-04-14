@@ -1,0 +1,26 @@
+<section class="admin-hero">
+  <div>
+    <div class="eyebrow muted-eyebrow">Panel Admin</div>
+    <h1><%= title %></h1>
+    <p><%= description %></p>
+
+    <nav class="admin-panel-tabs" aria-label="Secciones del panel">
+      <a
+        class="admin-panel-tab <%= activeSection === 'contenido' ? 'is-active' : '' %>"
+        href="/galera/panel"
+      >
+        Contenido e imágenes
+      </a>
+      <a
+        class="admin-panel-tab <%= activeSection === 'reservas' ? 'is-active' : '' %>"
+        href="/galera/reservas"
+      >
+        Reservas
+      </a>
+    </nav>
+  </div>
+
+  <form action="/galera/logout" method="post">
+    <button type="submit" class="btn-outline-light admin-logout">Cerrar sesión</button>
+  </form>
+</section>

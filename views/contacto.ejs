@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="contact-grid">
+    <div class="cont-left">
+      <div class="cont-eyebrow">Dove siamo</div>
+      <div class="cont-title">Encontranos</div>
+
+      <div class="ci">
+        <div class="ci-lbl-light">Dirección</div>
+        <div class="ci-val-light"><%= contactData.address %></div>
+        <div class="ci-sub-light"><%= contactData.addressDetail %></div>
+      </div>
+
+      <div class="ci">
+        <div class="ci-lbl-light">Teléfono</div>
+        <div class="ci-val-light"><%= contactData.phone %></div>
+        <div class="ci-sub-light"><%= contactData.phoneDetail %></div>
+      </div>
+
+      <div class="ci">
+        <div class="ci-lbl-light">Horarios</div>
+        <div class="ci-val-light ci-block"><%= contactData.schedule %></div>
+      </div>
+
+      <div class="ci">
+        <div class="ci-lbl-light">Instagram</div>
+        <div class="ci-val-light"><%= contactData.instagram %></div>
+        <div class="ci-sub-light"><%= contactData.instagramDetail %></div>
+      </div>
+    </div>
+
+    <div class="cont-right">
+      <div class="cont-eyebrow green-eyebrow">Cómo llegar</div>
+      <div class="cont-title-dark">La Paternal, CABA</div>
+      <div class="map-box">
+        <span class="map-icon">M</span>
+        <p>Camarones 1901 esq. Terrero</p>
+      </div>
+      <p class="cont-text">
+        A pocas cuadras de Av. San Martín. Fácil acceso en transporte público y con estacionamiento en la zona.
+      </p>
+      <div class="ig-aviso">
+        Seguinos en <strong>@cantinachichilook</strong> para novedades. Las reservas se toman por la web o por teléfono.
+      </div>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+</body>
+</html>

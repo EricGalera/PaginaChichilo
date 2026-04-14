@@ -1,0 +1,27 @@
+{
+  "name": "cantina-chichilo-express",
+  "version": "1.0.0",
+  "description": "Proyecto escolar de Cantina Chichilo con Express.js, DOM y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "dom",
+    "xampp",
+    "school-project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^1.4.5-lts.2",
+    "mysql2": "^3.14.1"
+  }
+}

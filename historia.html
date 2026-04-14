@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cantina Chichilo · Historia</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#FDFAF4;color:#1C1208}
+nav{background:#FDFAF4;border-bottom:3px solid #C8102E;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.bandiera{display:flex;height:28px;width:10px;flex-direction:column;overflow:hidden;border-radius:1px}
+.bandiera span{flex:1}
+.logo-text-main{font-size:18px;letter-spacing:4px;text-transform:uppercase;color:#1C1208}
+.logo-text-sub{font-size:9px;letter-spacing:5px;color:#6B5A45;font-style:italic;margin-top:2px}
+.nav-links{display:flex}
+.nav-link{padding:0 16px;height:68px;display:flex;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B5A45;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;font-family:'Georgia',serif;transition:all .15s;text-decoration:none}
+.nav-link:hover{color:#C8102E}
+.nav-link.active{color:#C8102E;border-bottom-color:#C8102E}
+.nav-cta{background:#C8102E;color:#FDFAF4;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#009246;margin-bottom:10px;font-style:italic}
+.sec-title{font-size:38px;font-weight:400;color:#1C1208;margin-bottom:6px}
+.sec-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 40px}
+.sec-rule-line{width:40px;height:1px;background:#DDD0B8}
+.sec-rule-text{font-size:16px;color:#C8102E}
+.hist-hero{background:#1C1208;padding:64px 48px;text-align:center;border-bottom:4px solid #C8102E}
+.timeline{max-width:760px;margin:0 auto;padding:56px 48px}
+.tl-item{display:grid;grid-template-columns:104px 1fr;gap:32px;margin-bottom:44px;position:relative}
+.tl-item::after{content:'';position:absolute;left:52px;top:24px;bottom:-22px;width:1px;background:#DDD0B8}
+.tl-item:last-child::after{display:none}
+.tl-yr{font-size:13px;color:#C8102E;letter-spacing:2px;text-align:right;padding-top:2px;padding-right:18px;position:relative;white-space:nowrap}
+.tl-dot{position:absolute;left:50px;top:5px;width:6px;height:6px;border:1px solid #C8102E;background:#FDFAF4;border-radius:50%}
+.tl-h{font-size:15px;color:#1C1208;margin-bottom:6px;font-weight:400}
+.tl-p{font-size:13px;color:#6B5A45;font-style:italic;line-height:1.8}
+footer{background:#1C1208;border-top:3px solid #C8102E;padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#3d2e1e}
+footer span{font-size:11px;color:#C8102E;font-style:italic}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="bandiera">
+      <span style="background:#009246"></span>
+      <span style="background:#FDFAF4;border-top:1px solid #DDD0B8;border-bottom:1px solid #DDD0B8"></span>
+      <span style="background:#C8102E"></span>
+    </div>
+    <div>
+      <div class="logo-text-main">Cantina Chichilo</div>
+      <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="inicio.html">Inicio</a>
+    <a class="nav-link" href="menu.html">Menú</a>
+    <a class="nav-link" href="reservas.html">Reservas</a>
+    <a class="nav-link active" href="historia.html">Historia</a>
+    <a class="nav-link" href="galeria.html">Galería</a>
+    <a class="nav-link" href="contacto.html">Contacto</a>
+  </div>
+  <a class="nav-cta" href="reservas.html">Reservar mesa</a>
+</nav>
+
+<div class="hist-hero">
+  <div class="eyebrow" style="color:#9C8870">La nostra storia</div>
+  <div class="sec-title" style="color:#FDFAF4">Setenta años en La Paternal</div>
+  <div class="sec-rule"><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div><div class="sec-rule-text" style="color:#C8102E">✦</div><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div></div>
+  <p style="font-size:14px;color:#6B5A45;font-style:italic;max-width:480px;margin:0 auto">Una historia de familia, de cocina auténtica y de un barrio que nos vio crecer.</p>
+</div>
+
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-yr">1956<div class="tl-dot"></div></div>
+    <div><div class="tl-h">Los comienzos</div><p class="tl-p">La familia Chichilo abre sus puertas en Camarones 1901, La Paternal. Con recetas traídas de Reggio Calabria, Italia, nace una cantina que marcaría a generaciones de porteños.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-yr">1980<div class="tl-dot"></div></div>
+    <div><div class="tl-h">Un clásico del barrio</div><p class="tl-p">La cantina se convierte en punto de referencia en La Paternal. El boca a boca lleva la cocina de Chichilo a cada vez más mesas de Buenos Aires.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-yr">2000<div class="tl-dot"></div></div>
+    <div><div class="tl-h">Reconocimiento</div><p class="tl-p">Setenta años de cocina honesta, siempre atendida por sus dueños. El local crece en reputación como uno de los referentes de la cocina italiana auténtica en Buenos Aires.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-yr">Hoy<div class="tl-dot"></div></div>
+    <div><div class="tl-h">La tercera generación</div><p class="tl-p">Los nietos del fundador siguen al frente. La misma mesa, las mismas recetas, el mismo amor por la cocina calabresa. Setenta años no cambian lo que es auténtico.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p>© Cantina Chichilo de Buenos Aires · 1956 — 2025</p>
+  <span>Una familia para servirlo ✦</span>
+</footer>
+
+</body>
+</html>

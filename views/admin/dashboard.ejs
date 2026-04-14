@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/flash") %>
+  <%- include("panel-header", {
+    activeSection: "contenido",
+    description: content["admin.texto_bienvenida"],
+    title: "Administración del sitio"
+  }) %>
+
+  <section class="admin-wrap">
+    <div class="admin-grid">
+      <section class="admin-section">
+        <div class="section-header">
+          <h2>Títulos editables</h2>
+          <p>Cada cambio se guarda en la tabla <strong>contenido_sitio</strong>.</p>
+        </div>
+
+        <div class="admin-stack">
+          <% contentEntries.forEach((entry) => { %>
+            <form class="admin-card" action="/galera/site-content/<%= encodeURIComponent(entry.clave_contenido) %>" method="post">
+              <div class="admin-card-head">
+                <div>
+                  <h3><%= entry.etiqueta %></h3>
+                  <span class="admin-card-key"><%= entry.clave_contenido %></span>
+                </div>
+                <button type="submit" class="btn-verde small-btn">Guardar</button>
+              </div>
+              <textarea name="value" rows="3" required><%= entry.valor %></textarea>
+            </form>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-header">
+          <h2>Galería e imágenes</h2>
+          <p>Podés reemplazar una imagen cargando un archivo nuevo o escribiendo una ruta manual.</p>
+        </div>
+
+        <div class="admin-stack">
+          <% galleryImages.forEach((image) => { %>
+            <form class="admin-card" action="/galera/gallery/<%= image.id %>" method="post" enctype="multipart/form-data">
+              <div class="gallery-admin-card">
+                <img src="<%= image.ruta_imagen %>" alt="<%= image.titulo %>">
+                <div class="gallery-admin-fields">
+                  <div class="form-grid admin-form-grid">
+                    <div class="ff full">
+                      <label>Título</label>
+                      <input name="title" type="text" value="<%= image.titulo %>" required>
+                    </div>
+
+                    <div class="ff full">
+                      <label>Descripción</label>
+                      <textarea name="description" rows="3" required><%= image.descripcion %></textarea>
+                    </div>
+
+                    <div class="ff">
+                      <label>Orden</label>
+                      <input name="sortOrder" type="number" value="<%= image.orden %>" min="0">
+                    </div>
+
+                    <div class="ff">
+                      <label>Ruta manual</label>
+                      <input name="manualImagePath" type="text" value="<%= image.ruta_imagen %>">
+                    </div>
+
+                    <div class="ff full">
+                      <label>Subir nueva imagen</label>
+                      <input class="file-input" name="newImage" type="file" accept="image/*" data-file-label-target="file-label-<%= image.id %>">
+                      <span id="file-label-<%= image.id %>" class="field-help">Sin archivo nuevo</span>
+                    </div>
+                  </div>
+
+                  <input type="hidden" name="currentImagePath" value="<%= image.ruta_imagen %>">
+
+                  <div class="admin-actions">
+                    <button type="submit" class="btn-verde small-btn">Guardar imagen</button>
+                    <button type="submit" class="btn-danger small-btn" formaction="/galera/gallery/<%= image.id %>/delete" formmethod="post">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          <% }) %>
+        </div>
+
+        <form class="admin-card add-image-card" action="/galera/gallery" method="post" enctype="multipart/form-data">
+          <div class="admin-card-head">
+            <div>
+              <h3>Agregar imagen nueva</h3>
+              <span class="admin-card-key">Se guarda en la tabla imagenes_galeria</span>
+            </div>
+            <button type="submit" class="btn-red small-btn">Agregar</button>
+          </div>
+
+          <div class="form-grid admin-form-grid">
+            <div class="ff">
+              <label>Título</label>
+              <input name="title" type="text" placeholder="Nuevo título" required>
+            </div>
+
+            <div class="ff">
+              <label>Orden</label>
+              <input name="sortOrder" type="number" value="0" min="0">
+            </div>
+
+            <div class="ff full">
+              <label>Descripción</label>
+              <textarea name="description" rows="3" placeholder="Descripción de la imagen" required></textarea>
+            </div>
+
+            <div class="ff">
+              <label>Ruta manual</label>
+              <input name="manualImagePath" type="text" placeholder="/images/gallery/mi-foto.jpg">
+            </div>
+
+            <div class="ff">
+              <label>Subir archivo</label>
+              <input class="file-input" name="newImage" type="file" accept="image/*" data-file-label-target="file-label-new">
+              <span id="file-label-new" class="field-help">Sin archivo seleccionado</span>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

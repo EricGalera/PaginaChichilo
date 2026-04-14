@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="page-header dark-header">
+    <div class="eyebrow muted-eyebrow">Fotografie del locale</div>
+    <div class="sec-title light-title"><%= content["galeria.titulo"] %></div>
+    <div class="sec-rule">
+      <div class="sec-rule-line dark-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line dark-line"></div>
+    </div>
+    <p class="header-support-text"><%= content["galeria.descripcion"] %></p>
+  </section>
+
+  <section class="gallery-page">
+    <div class="gallery-grid">
+      <% galleryImages.forEach((image) => { %>
+        <figure class="gallery-card">
+          <img src="<%= image.ruta_imagen %>" alt="<%= image.titulo %>">
+          <figcaption>
+            <h3><%= image.titulo %></h3>
+            <p><%= image.descripcion %></p>
+          </figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+</body>
+</html>

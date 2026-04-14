@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+
+  <section class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="eyebrow">Error</div>
+      <h1>No se pudo cargar la página</h1>
+      <p><%= errorMessage %></p>
+      <a class="btn-red" href="/inicio.html">Volver al inicio</a>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

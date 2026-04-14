@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantina Chichilo · Acceso admin</title>
+  <link rel="stylesheet" href="public/css/styles.css">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+  <section class="admin-login-wrap">
+    <div class="admin-login-card admin-card">
+      <div class="eyebrow">Acceso privado</div>
+      <h1>Ingresar al panel admin</h1>
+      <form class="admin-login-form" action="admin-panel.html" method="get">
+        <label for="username">Usuario</label>
+        <input id="username" name="username" type="text" placeholder="Ingresá tu usuario" autocomplete="username" required>
+
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" placeholder="Ingresá tu contraseña" autocomplete="current-password" required>
+
+        <button class="btn-red" type="submit">Entrar al panel</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="public/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="hero">
+    <div class="hero-tricolor">
+      <span class="verde"></span>
+      <span class="bianco"></span>
+      <span class="rosso"></span>
+    </div>
+    <div class="hero-eyebrow"><%= content["inicio.texto_superior_hero"] %></div>
+    <h1>
+      <%= content["inicio.titulo_hero_linea_1"] %> <em><%= content["inicio.palabra_destacada_hero"] %></em><br>
+      <%= content["inicio.titulo_hero_linea_2"] %>
+    </h1>
+    <div class="hero-tagline"><%= content["inicio.bajada_hero"] %></div>
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-dot"></div>
+      <div class="hero-rule-line"></div>
+    </div>
+    <p><%= content["inicio.descripcion_hero"] %></p>
+    <div class="hero-btns">
+      <a class="btn-red" href="/reservas.html">Reservar una mesa</a>
+      <a class="btn-outline-light" href="/menu.html">Ver la carta</a>
+    </div>
+  </section>
+
+  <section class="stripes-section">
+    <% homeHighlights.forEach((highlight) => { %>
+      <article class="stripe <%= highlight.accentClass %>">
+        <h3><%= highlight.title %></h3>
+        <p><%= highlight.text %></p>
+      </article>
+    <% }) %>
+  </section>
+
+  <section class="horarios-section">
+    <div class="eyebrow">Quando siamo aperti</div>
+    <div class="sec-title">Horarios de atención</div>
+    <div class="sec-rule">
+      <div class="sec-rule-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line"></div>
+    </div>
+
+    <div class="hor-grid">
+      <% homeHours.forEach((hour) => { %>
+        <article class="hor-card <%= hour.accentClass %>">
+          <div class="hor-servicio <%= hour.serviceClass %>"><%= hour.service %></div>
+          <div class="hor-dias"><%= hour.days %></div>
+          <div class="hor-tiempo"><%= hour.time %></div>
+          <div class="hor-nota"><%= hour.note %></div>
+        </article>
+      <% }) %>
+    </div>
+
+    <div class="reserva-aviso">
+      <p>Reservas con al menos <strong>un día de anticipación</strong></p>
+      <span class="tel">4584-1263</span>
+    </div>
+  </section>
+
+  <section class="piatti-section">
+    <div class="eyebrow">I nostri piatti</div>
+    <div class="sec-title">Especialidades de la casa</div>
+    <div class="sec-rule">
+      <div class="sec-rule-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line"></div>
+    </div>
+
+    <div class="piatti-grid">
+      <% homeSpecialties.forEach((specialty) => { %>
+        <article class="piatto">
+          <div class="piatto-num"><%= specialty.number %></div>
+          <h3><%= specialty.title %></h3>
+          <p><%= specialty.text %></p>
+        </article>
+      <% }) %>
+    </div>
+
+    <a class="btn-verde" href="/menu.html">Ver carta completa</a>
+  </section>
+
+  <section class="banner-frase">
+    <div class="frase-q">
+      "Somos los verdaderos. Los demás nos imitan."
+      <small>— Familia Chichilo, 1956</small>
+    </div>
+
+    <div class="datos-grid">
+      <div class="dato"><div class="num">70</div><div class="lbl">Años</div></div>
+      <div class="dato"><div class="num">3ª</div><div class="lbl">Generación</div></div>
+      <div class="dato"><div class="num">1956</div><div class="lbl">Fundación</div></div>
+      <div class="dato"><div class="num">1</div><div class="lbl">Familia</div></div>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+</body>
+</html>

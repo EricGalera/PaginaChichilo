@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cantina Chichilo · Reservas</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#FDFAF4;color:#1C1208}
+nav{background:#FDFAF4;border-bottom:3px solid #C8102E;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.bandiera{display:flex;height:28px;width:10px;flex-direction:column;overflow:hidden;border-radius:1px}
+.bandiera span{flex:1}
+.logo-text-main{font-size:18px;letter-spacing:4px;text-transform:uppercase;color:#1C1208}
+.logo-text-sub{font-size:9px;letter-spacing:5px;color:#6B5A45;font-style:italic;margin-top:2px}
+.nav-links{display:flex}
+.nav-link{padding:0 16px;height:68px;display:flex;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B5A45;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;font-family:'Georgia',serif;transition:all .15s;text-decoration:none}
+.nav-link:hover{color:#C8102E}
+.nav-link.active{color:#C8102E;border-bottom-color:#C8102E}
+.nav-cta{background:#C8102E;color:#FDFAF4;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#009246;margin-bottom:10px;font-style:italic}
+.sec-title{font-size:38px;font-weight:400;color:#1C1208;margin-bottom:6px}
+.sec-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 40px}
+.sec-rule-line{width:40px;height:1px;background:#DDD0B8}
+.sec-rule-text{font-size:16px;color:#C8102E}
+.menu-header{background:#1C1208;padding:52px 48px 40px;text-align:center;border-bottom:3px solid #C8102E}
+.res-wrap{max-width:700px;margin:0 auto;padding:60px 48px}
+.form-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#009246;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #DDD0B8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.ff{display:flex;flex-direction:column;gap:7px}
+.ff label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6B5A45}
+.ff input,.ff select,.ff textarea{background:#F0E8D5;border:1px solid #DDD0B8;color:#1C1208;padding:12px 14px;font-size:14px;font-family:'Georgia',serif;outline:none}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:#C8102E}
+.ff select option{background:#FDFAF4}
+.ff.full{grid-column:1/-1}
+.ff textarea{height:90px;resize:vertical}
+.form-aviso{font-size:12px;color:#1C1208;line-height:1.7;margin:20px 0;padding:16px 20px;background:#F0E8D5;border-left:3px solid #C8102E}
+.form-aviso strong{color:#C8102E}
+.aviso-ig{font-size:12px;color:#FDFAF4;line-height:1.7;margin-top:12px;padding:14px 20px;background:#1C1208;border-left:3px solid #009246;font-style:italic}
+.btn-red{background:#C8102E;color:#FDFAF4;padding:14px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif}
+.alt-wrap{margin-top:44px;border-top:1px solid #DDD0B8;padding-top:36px}
+.alt-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#6B5A45;margin-bottom:22px}
+.alt-items{display:flex;gap:28px;flex-wrap:wrap}
+.alt-item{display:flex;align-items:center;gap:12px}
+.alt-ic{width:36px;height:36px;border:1px solid #DDD0B8;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:#F0E8D5}
+.alt-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9C8870}
+.alt-val{font-size:14px;color:#C8102E}
+footer{background:#1C1208;border-top:3px solid #C8102E;padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#3d2e1e}
+footer span{font-size:11px;color:#C8102E;font-style:italic}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="bandiera">
+      <span style="background:#009246"></span>
+      <span style="background:#FDFAF4;border-top:1px solid #DDD0B8;border-bottom:1px solid #DDD0B8"></span>
+      <span style="background:#C8102E"></span>
+    </div>
+    <div>
+      <div class="logo-text-main">Cantina Chichilo</div>
+      <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="inicio.html">Inicio</a>
+    <a class="nav-link" href="menu.html">Menú</a>
+    <a class="nav-link active" href="reservas.html">Reservas</a>
+    <a class="nav-link" href="historia.html">Historia</a>
+    <a class="nav-link" href="galeria.html">Galería</a>
+    <a class="nav-link" href="contacto.html">Contacto</a>
+  </div>
+  <a class="nav-cta" href="reservas.html">Reservar mesa</a>
+</nav>
+
+<div class="menu-header">
+  <div class="eyebrow" style="color:#9C8870">Prenotazione</div>
+  <div class="sec-title" style="color:#FDFAF4">Reservar una mesa</div>
+  <div class="sec-rule"><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div><div class="sec-rule-text">✦</div><div class="sec-rule-line" style="background:rgba(200,16,46,.4)"></div></div>
+</div>
+
+<div class="res-wrap">
+  <div class="form-aviso">
+    Reservas con al menos <strong>un día de anticipación</strong>, llamando al <strong>4584-1263</strong>. También podés completar el formulario y te confirmamos por teléfono.
+  </div>
+  <div class="aviso-ig">No tomamos reservas por Instagram ni por mensajes de redes sociales.</div>
+  <br>
+  <div class="form-section-title">Completá tus datos</div>
+  <div class="form-grid">
+    <div class="ff"><label>Nombre completo</label><input type="text" placeholder="Su nombre y apellido"></div>
+    <div class="ff"><label>Teléfono</label><input type="text" placeholder="11 ----‐----"></div>
+    <div class="ff"><label>Fecha</label>
+      <select>
+        <option>Sábado 18/04/2026</option>
+        <option>Domingo 19/04/2026</option>
+        <option>Sábado 25/04/2026</option>
+        <option>Domingo 26/04/2026</option>
+      </select>
+    </div>
+    <div class="ff"><label>Servicio</label>
+      <select>
+        <option>Almuerzo · Sáb o Dom 12:30 — 15:00</option>
+        <option>Cena · Jue, Vie o Sáb 20:30 — 23:30</option>
+      </select>
+    </div>
+    <div class="ff"><label>Personas</label><select><option>1 persona</option><option>2 personas</option><option>3 personas</option><option>4 personas</option><option>5 o más</option></select></div>
+    <div class="ff"><label>Email (opcional)</label><input type="email" placeholder="correo@ejemplo.com"></div>
+    <div class="ff full"><label>Comentarios o alergias</label><textarea placeholder="Cumpleaños, alergias, silla para bebé, ocasión especial..."></textarea></div>
+  </div>
+  <button class="btn-red">Enviar solicitud</button>
+  <div class="alt-wrap">
+    <div class="alt-title">Contacto directo</div>
+    <div class="alt-items">
+      <div class="alt-item"><div class="alt-ic">📞</div><div><div class="alt-lbl">Teléfono</div><div class="alt-val">4584-1263</div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© Cantina Chichilo de Buenos Aires · 1956 — 2025</p>
+  <span>Una familia para servirlo ✦</span>
+</footer>
+
+</body>
+</html>

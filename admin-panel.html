@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantina Chichilo · Panel admin</title>
+  <link rel="stylesheet" href="public/css/styles.css">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="logo-wrap">
+      <div class="bandiera">
+        <span class="verde"></span>
+        <span class="bianco"></span>
+        <span class="rosso"></span>
+      </div>
+      <div>
+        <div class="logo-text-main">Cantina Chichilo</div>
+        <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a class="nav-link" href="inicio.html">Inicio</a>
+      <a class="nav-link" href="menu.html">Menú</a>
+      <a class="nav-link" href="reservas.html">Reservas</a>
+      <a class="nav-link" href="historia.html">Historia</a>
+      <a class="nav-link" href="galeria.html">Galería</a>
+      <a class="nav-link" href="contacto.html">Contacto</a>
+    </div>
+
+    <a class="nav-cta" href="admin-login.html">Acceso admin</a>
+  </nav>
+
+  <section class="admin-hero">
+    <div>
+      <div class="eyebrow muted-eyebrow">Panel Admin</div>
+      <h1>Administración del sitio</h1>
+      <p>En este panel se pueden modificar titulos del sitio, actualizar imagenes y revisar las reservas enviadas por los clientes.</p>
+
+      <nav class="admin-panel-tabs" aria-label="Secciones del panel">
+        <a class="admin-panel-tab is-active" href="admin-panel.html">Contenido e imágenes</a>
+        <a class="admin-panel-tab" href="admin-reservas.html">Reservas</a>
+      </nav>
+    </div>
+
+    <a class="btn-outline-light admin-logout" href="admin-login.html">Cerrar sesión</a>
+  </section>
+
+  <section class="admin-wrap">
+    <div class="admin-grid">
+      <section class="admin-section">
+        <div class="section-header">
+          <h2>Títulos editables</h2>
+          <p>Cada cambio se guarda en la tabla <strong>contenido_sitio</strong>.</p>
+        </div>
+
+        <div class="admin-stack">
+          <form class="admin-card" action="#" method="post">
+            <div class="admin-card-head">
+              <div>
+                <h3>Inicio - Título línea 1</h3>
+                <span class="admin-card-key">inicio.titulo_hero_linea_1</span>
+              </div>
+              <button type="submit" class="btn-verde small-btn">Guardar</button>
+            </div>
+            <textarea name="value" rows="3" required>Cantina</textarea>
+          </form>
+
+          <form class="admin-card" action="#" method="post">
+            <div class="admin-card-head">
+              <div>
+                <h3>Inicio - Palabra destacada</h3>
+                <span class="admin-card-key">inicio.palabra_destacada_hero</span>
+              </div>
+              <button type="submit" class="btn-verde small-btn">Guardar</button>
+            </div>
+            <textarea name="value" rows="3" required>Italiana</textarea>
+          </form>
+
+          <form class="admin-card" action="#" method="post">
+            <div class="admin-card-head">
+              <div>
+                <h3>Reservas - Aviso</h3>
+                <span class="admin-card-key">reservas.aviso</span>
+              </div>
+              <button type="submit" class="btn-verde small-btn">Guardar</button>
+            </div>
+            <textarea name="value" rows="3" required>Reservas con al menos un día de anticipación. También podés completar el formulario y el equipo te confirma por teléfono.</textarea>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-header">
+          <h2>Galería e imágenes</h2>
+          <p>Podés reemplazar una imagen cargando un archivo nuevo o escribiendo una ruta manual.</p>
+        </div>
+
+        <div class="admin-stack">
+          <form class="admin-card" action="#" method="post">
+            <div class="gallery-admin-card">
+              <img src="public/images/gallery/chichilo.jpg" alt="El salón de la cantina">
+              <div class="gallery-admin-fields">
+                <div class="form-grid admin-form-grid">
+                  <div class="ff full">
+                    <label>Título</label>
+                    <input name="title" type="text" value="El salón de la cantina" required>
+                  </div>
+
+                  <div class="ff full">
+                    <label>Descripción</label>
+                    <textarea name="description" rows="3" required>Vista del interior del restaurante con el mostrador y las mesas listas para recibir a los comensales.</textarea>
+                  </div>
+
+                  <div class="ff">
+                    <label>Orden</label>
+                    <input name="sortOrder" type="number" value="1" min="0">
+                  </div>
+
+                  <div class="ff">
+                    <label>Ruta manual</label>
+                    <input name="manualImagePath" type="text" value="/images/gallery/chichilo.jpg">
+                  </div>
+
+                  <div class="ff full">
+                    <label>Subir nueva imagen</label>
+                    <input class="file-input" name="newImage" type="file" accept="image/*" data-file-label-target="file-label-1">
+                    <span id="file-label-1" class="field-help">Sin archivo nuevo</span>
+                  </div>
+                </div>
+
+                <div class="admin-actions">
+                  <button type="submit" class="btn-verde small-btn">Guardar imagen</button>
+                  <button type="button" class="btn-danger small-btn">Eliminar</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <form class="admin-card add-image-card" action="#" method="post">
+            <div class="admin-card-head">
+              <div>
+                <h3>Agregar imagen nueva</h3>
+                <span class="admin-card-key">Se guarda en la tabla imagenes_galeria</span>
+              </div>
+              <button type="submit" class="btn-red small-btn">Agregar</button>
+            </div>
+
+            <div class="form-grid admin-form-grid">
+              <div class="ff">
+                <label>Título</label>
+                <input name="title" type="text" placeholder="Nuevo título" required>
+              </div>
+
+              <div class="ff">
+                <label>Orden</label>
+                <input name="sortOrder" type="number" value="6" min="0">
+              </div>
+
+              <div class="ff full">
+                <label>Descripción</label>
+                <textarea name="description" rows="3" placeholder="Descripción de la imagen" required></textarea>
+              </div>
+
+              <div class="ff">
+                <label>Ruta manual</label>
+                <input name="manualImagePath" type="text" placeholder="/images/gallery/mi-foto.jpg">
+              </div>
+
+              <div class="ff">
+                <label>Subir archivo</label>
+                <input class="file-input" name="newImage" type="file" accept="image/*" data-file-label-target="file-label-new">
+                <span id="file-label-new" class="field-help">Sin archivo seleccionado</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© Cantina Chichilo de Buenos Aires · 1956 — 2026</p>
+  </footer>
+
+  <script src="public/js/site.js"></script>
+  <script src="public/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="page-header dark-header">
+    <div class="eyebrow muted-eyebrow">Prenotazione</div>
+    <div class="sec-title light-title"><%= content["reservas.titulo"] %></div>
+    <div class="sec-rule">
+      <div class="sec-rule-line dark-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line dark-line"></div>
+    </div>
+  </section>
+
+  <section class="res-wrap">
+    <div class="form-aviso">
+      <%= content["reservas.aviso"] %>
+    </div>
+    <div class="aviso-ig">No tomamos reservas por Instagram ni por mensajes de redes sociales.</div>
+
+    <div class="reservation-layout">
+      <div class="reservation-column">
+        <div class="form-section-title">Completá tus datos</div>
+
+        <form id="reservation-form" class="reservation-form" action="/reservas" method="post" novalidate>
+          <div class="form-grid">
+            <div class="ff">
+              <label for="fullName">Nombre completo</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Tu nombre y apellido" required>
+            </div>
+
+            <div class="ff">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="text" placeholder="11 1234-5678" required>
+            </div>
+
+            <div class="ff">
+              <label for="serviceType">Servicio</label>
+              <select id="serviceType" name="serviceType" required>
+                <% reservationServices.forEach((service) => { %>
+                  <option value="<%= service.value %>"><%= service.label %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="ff">
+              <label for="reservationDate">Fecha</label>
+              <select id="reservationDate" name="reservationDate" required></select>
+              <span id="reservation-date-help" class="field-help">Las fechas disponibles cambian según el servicio elegido.</span>
+            </div>
+
+            <div class="ff">
+              <label for="partySize">Personas</label>
+              <select id="partySize" name="partySize" required>
+                <% reservationSizes.forEach((size) => { %>
+                  <option value="<%= size %>"><%= size %> persona<%= size > 1 ? 's' : '' %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="ff">
+              <label for="email">Email (opcional)</label>
+              <input id="email" name="email" type="email" placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="ff full">
+              <label for="notes">Comentarios o alergias</label>
+              <textarea id="notes" name="notes" maxlength="250" placeholder="Cumpleaños, alergias, silla para bebé, ocasión especial..."></textarea>
+              <span class="field-help"><span id="notes-count">0</span>/250 caracteres</span>
+            </div>
+          </div>
+
+          <button id="reservation-submit" class="btn-red" type="submit">Enviar solicitud</button>
+        </form>
+      </div>
+
+      <aside class="reservation-column">
+        <div class="reservation-preview">
+          <div class="form-section-title">Resumen en vivo</div>
+          <div class="preview-card">
+            <div class="preview-item">
+              <span class="preview-label">Nombre</span>
+              <strong id="preview-name">Todavía sin completar</strong>
+            </div>
+            <div class="preview-item">
+              <span class="preview-label">Fecha</span>
+              <strong id="preview-date">Elegí una fecha</strong>
+            </div>
+            <div class="preview-item">
+              <span class="preview-label">Servicio</span>
+              <strong id="preview-service">Almuerzo</strong>
+            </div>
+            <div class="preview-item">
+              <span class="preview-label">Personas</span>
+              <strong id="preview-size">1 persona</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="reservation-status" class="reservation-status" aria-live="polite"></div>
+
+        <div class="alt-wrap">
+          <div class="alt-title">Contacto directo</div>
+          <div class="alt-items">
+            <div class="alt-item">
+              <div class="alt-ic">T</div>
+              <div>
+                <div class="alt-lbl">Teléfono</div>
+                <div class="alt-val">4584-1263</div>
+              </div>
+            </div>
+            <div class="alt-item">
+              <div class="alt-ic">W</div>
+              <div>
+                <div class="alt-lbl">Confirmación</div>
+                <div class="alt-val">Te respondemos por teléfono</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+  <script src="/js/reservas.js"></script>
+</body>
+</html>

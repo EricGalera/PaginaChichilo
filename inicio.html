@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cantina Chichilo · Inicio</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#FDFAF4;color:#1C1208}
+nav{background:#FDFAF4;border-bottom:3px solid #C8102E;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.bandiera{display:flex;height:28px;width:10px;flex-direction:column;overflow:hidden;border-radius:1px}
+.bandiera span{flex:1}
+.logo-text-main{font-size:18px;letter-spacing:4px;text-transform:uppercase;color:#1C1208}
+.logo-text-sub{font-size:9px;letter-spacing:5px;color:#6B5A45;font-style:italic;margin-top:2px}
+.nav-links{display:flex}
+.nav-link{padding:0 16px;height:68px;display:flex;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B5A45;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;font-family:'Georgia',serif;transition:all .15s;text-decoration:none}
+.nav-link:hover{color:#C8102E}
+.nav-link.active{color:#C8102E;border-bottom-color:#C8102E}
+.nav-cta{background:#C8102E;color:#FDFAF4;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.hero{background:#1C1208;padding:80px 48px 64px;text-align:center;position:relative;overflow:hidden}
+.hero-tricolor{position:absolute;top:0;left:0;right:0;height:4px;display:flex}
+.hero-tricolor span{flex:1}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#6B5A45;margin-bottom:20px;font-style:italic}
+.hero h1{font-size:58px;font-weight:400;color:#FDFAF4;line-height:1.1;margin-bottom:10px}
+.hero h1 em{color:#C8102E;font-style:italic}
+.hero-tagline{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#6B5A45;margin-bottom:28px}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+.hero-rule-line{width:48px;height:1px;background:#C8102E;opacity:.5}
+.hero-rule-dot{width:6px;height:6px;border-radius:50%;background:#C8102E}
+.hero p{font-size:15px;color:#9C8870;font-style:italic;line-height:1.8;max-width:460px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-red{background:#C8102E;color:#FDFAF4;padding:14px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.btn-outline-light{background:transparent;color:#FDFAF4;padding:13px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(253,250,244,.3);cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.stripes-section{display:grid;grid-template-columns:repeat(3,1fr)}
+.stripe{padding:36px 32px;text-align:center;border-right:1px solid #DDD0B8}
+.stripe:last-child{border-right:none}
+.stripe h3{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#C8102E;margin-bottom:8px;font-weight:400;margin-top:14px}
+.stripe p{font-size:13px;color:#6B5A45;line-height:1.7;font-style:italic}
+.stripe-verde{border-top:4px solid #009246}
+.stripe-rosso{border-top:4px solid #C8102E}
+.stripe-bianco{border-top:4px solid #DDD0B8}
+.horarios-section{background:#F0E8D5;border-top:1px solid #DDD0B8;border-bottom:1px solid #DDD0B8;padding:64px 48px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#009246;margin-bottom:10px;font-style:italic}
+.sec-title{font-size:38px;font-weight:400;color:#1C1208;margin-bottom:6px}
+.sec-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 40px}
+.sec-rule-line{width:40px;height:1px;background:#DDD0B8}
+.sec-rule-text{font-size:16px;color:#C8102E}
+.hor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:680px;margin:0 auto 40px}
+.hor-card{background:#FDFAF4;border:1px solid #DDD0B8;padding:36px 28px;text-align:center;position:relative}
+.hor-card-accent-verde{border-top:4px solid #009246}
+.hor-card-accent-rosso{border-top:4px solid #C8102E}
+.hor-servicio{font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;font-weight:400}
+.hor-servicio.verde{color:#009246}
+.hor-servicio.rosso{color:#C8102E}
+.hor-dias{font-size:18px;color:#1C1208;margin-bottom:8px}
+.hor-tiempo{font-size:28px;color:#1C1208;font-weight:400;letter-spacing:1px}
+.hor-nota{font-size:11px;color:#6B5A45;font-style:italic;margin-top:10px}
+.reserva-aviso{max-width:480px;margin:0 auto;background:#1C1208;padding:24px 32px;text-align:center}
+.reserva-aviso p{font-size:13px;color:#9C8870;font-style:italic;line-height:1.8}
+.reserva-aviso strong{color:#C8102E;font-style:normal}
+.reserva-aviso .tel{font-size:22px;color:#FDFAF4;display:block;margin:10px 0 6px;letter-spacing:2px}
+.reserva-aviso .sub{font-size:11px;color:#6B5A45;letter-spacing:1px}
+.piatti-section{padding:64px 48px;text-align:center}
+.piatti-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#DDD0B8;border:1px solid #DDD0B8;max-width:780px;margin:0 auto 36px}
+.piatto{background:#FDFAF4;padding:32px 24px;text-align:center}
+.piatto:hover{background:#F7F1E5}
+.piatto-num{font-size:10px;letter-spacing:4px;color:#DDD0B8;margin-bottom:10px;font-style:italic}
+.piatto h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C8102E;margin-bottom:8px;font-weight:400}
+.piatto p{font-size:12px;color:#6B5A45;font-style:italic;line-height:1.6}
+.btn-verde{background:#009246;color:#FDFAF4;padding:13px 32px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Georgia',serif;text-decoration:none}
+.banner-frase{background:#C8102E;padding:52px 48px;display:flex;align-items:center;justify-content:center;gap:80px;flex-wrap:wrap}
+.frase-q{font-size:26px;color:#FDFAF4;font-style:italic;line-height:1.5;border-left:3px solid rgba(253,250,244,.4);padding-left:28px;max-width:400px}
+.frase-q small{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(253,250,244,.5);margin-top:12px;font-style:normal}
+.datos-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dato .num{font-size:38px;color:#FDFAF4;font-weight:400;line-height:1}
+.dato .lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(253,250,244,.45);margin-top:5px}
+footer{background:#1C1208;border-top:3px solid #C8102E;padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#3d2e1e}
+footer span{font-size:11px;color:#C8102E;font-style:italic}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="bandiera">
+      <span style="background:#009246"></span>
+      <span style="background:#FDFAF4;border-top:1px solid #DDD0B8;border-bottom:1px solid #DDD0B8"></span>
+      <span style="background:#C8102E"></span>
+    </div>
+    <div>
+      <div class="logo-text-main">Cantina Chichilo</div>
+      <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="inicio.html">Inicio</a>
+    <a class="nav-link" href="menu.html">Menú</a>
+    <a class="nav-link" href="reservas.html">Reservas</a>
+    <a class="nav-link" href="historia.html">Historia</a>
+    <a class="nav-link" href="galeria.html">Galería</a>
+    <a class="nav-link" href="contacto.html">Contacto</a>
+  </div>
+  <a class="nav-cta" href="reservas.html">Reservar mesa</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tricolor">
+    <span style="background:#009246"></span>
+    <span style="background:#FDFAF4"></span>
+    <span style="background:#C8102E"></span>
+  </div>
+  <div class="hero-eyebrow">Camarones 1901, La Paternal · Buenos Aires</div>
+  <h1>Cantina <em>Italiana</em><br>Chichilo</h1>
+  <div class="hero-tagline">Cucina Calabrese Autentica · Dal 1956</div>
+  <div class="hero-rule">
+    <div class="hero-rule-line"></div>
+    <div class="hero-rule-dot"></div>
+    <div class="hero-rule-line"></div>
+  </div>
+  <p>Una familia para servirlo. Las recetas de Reggio Calabria en el corazón de Buenos Aires, desde hace setenta años.</p>
+  <div class="hero-btns">
+    <a class="btn-red" href="reservas.html">Reservar una mesa</a>
+    <a class="btn-outline-light" href="menu.html">Ver la carta</a>
+  </div>
+</div>
+
+<div class="stripes-section">
+  <div class="stripe stripe-verde">
+    <span style="font-size:20px">🫒</span>
+    <h3>Cocina calabresa</h3>
+    <p>Recetas de Reggio Calabria traídas a Buenos Aires. La misma sazón de siempre.</p>
+  </div>
+  <div class="stripe stripe-bianco">
+    <span style="font-size:20px">👨‍👩‍👧</span>
+    <h3>Familia desde 1956</h3>
+    <p>Atendido por sus dueños en cada servicio. Tres generaciones al frente.</p>
+  </div>
+  <div class="stripe stripe-rosso">
+    <span style="font-size:20px">🐌</span>
+    <h3>Platos únicos</h3>
+    <p>Caracoles, ranas, mondongo y pasta fresca que no encontrará en otra parte.</p>
+  </div>
+</div>
+
+<div class="horarios-section">
+  <div class="eyebrow">Quando siamo aperti</div>
+  <div class="sec-title">Horarios de atención</div>
+  <div class="sec-rule"><div class="sec-rule-line"></div><div class="sec-rule-text">✦</div><div class="sec-rule-line"></div></div>
+  <div class="hor-grid">
+    <div class="hor-card hor-card-accent-verde">
+      <div class="hor-servicio verde">Almuerzos</div>
+      <div class="hor-dias">Sábados y domingos</div>
+      <div class="hor-tiempo">12:30 — 15:00</div>
+      <div class="hor-nota">Solo fines de semana al mediodía</div>
+    </div>
+    <div class="hor-card hor-card-accent-rosso">
+      <div class="hor-servicio rosso">Cenas</div>
+      <div class="hor-dias">Jueves, viernes y sábados</div>
+      <div class="hor-tiempo">20:30 — 23:30</div>
+      <div class="hor-nota">Abierto de noche tres días por semana</div>
+    </div>
+  </div>
+  <div class="reserva-aviso">
+    <p>Reservas con al menos <strong>un día de anticipación</strong></p>
+    <span class="tel">4584-1263</span>
+  </div>
+</div>
+
+<div class="piatti-section">
+  <div class="eyebrow">I nostri piatti</div>
+  <div class="sec-title">Especialidades de la casa</div>
+  <div class="sec-rule"><div class="sec-rule-line"></div><div class="sec-rule-text">✦</div><div class="sec-rule-line"></div></div>
+  <div class="piatti-grid">
+    <div class="piatto"><div class="piatto-num">I</div><h3>Caracoles a la bordaleza</h3><p>El plato emblema de la casa.</p></div>
+    <div class="piatto"><div class="piatto-num">II</div><h3>Ranas a la provenzal</h3><p>Un clásico difícil de encontrar en Buenos Aires.</p></div>
+    <div class="piatto"><div class="piatto-num">III</div><h3>Fusiles al fierrito</h3><p>Pasta artesanal con técnica calabresa.</p></div>
+    <div class="piatto"><div class="piatto-num">IV</div><h3>Mondongo a la italiana</h3><p>Receta familiar de cocción lenta.</p></div>
+    <div class="piatto"><div class="piatto-num">V</div><h3>Tiramisú calabrés</h3><p>La versión propia de la familia Chichilo.</p></div>
+    <div class="piatto"><div class="piatto-num">VI</div><h3>Paella Chichilo</h3><p>Con mariscos frescos del día.</p></div>
+  </div>
+  <a class="btn-verde" href="menu.html">Ver carta completa</a>
+</div>
+
+<div class="banner-frase">
+  <div class="frase-q">"Somos los verdaderos.<br>Los demás nos imitan."<small>— Familia Chichilo, 1956</small></div>
+  <div class="datos-grid">
+    <div class="dato"><div class="num">70</div><div class="lbl">Años</div></div>
+    <div class="dato"><div class="num">3ª</div><div class="lbl">Generación</div></div>
+    <div class="dato"><div class="num">1956</div><div class="lbl">Fundación</div></div>
+    <div class="dato"><div class="num">1</div><div class="lbl">Familia</div></div>
+  </div>
+</div>
+
+<footer>
+  <p>© Cantina Chichilo de Buenos Aires · 1956 — 2025</p>
+  <span>Una familia para servirlo ✦</span>
+</footer>
+
+</body>
+</html>

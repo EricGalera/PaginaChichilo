@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantina Chichilo · Reservas admin</title>
+  <link rel="stylesheet" href="public/css/styles.css">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="logo-wrap">
+      <div class="bandiera">
+        <span class="verde"></span>
+        <span class="bianco"></span>
+        <span class="rosso"></span>
+      </div>
+      <div>
+        <div class="logo-text-main">Cantina Chichilo</div>
+        <div class="logo-text-sub">Buenos Aires · dal 1956</div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a class="nav-link" href="inicio.html">Inicio</a>
+      <a class="nav-link" href="menu.html">Menú</a>
+      <a class="nav-link" href="reservas.html">Reservas</a>
+      <a class="nav-link" href="historia.html">Historia</a>
+      <a class="nav-link" href="galeria.html">Galería</a>
+      <a class="nav-link" href="contacto.html">Contacto</a>
+    </div>
+
+    <a class="nav-cta" href="admin-login.html">Acceso admin</a>
+  </nav>
+
+  <section class="admin-hero">
+    <div>
+      <div class="eyebrow muted-eyebrow">Panel Admin</div>
+      <h1>Reservas del sitio</h1>
+      <p>En esta sección podés revisar las reservas guardadas y actualizar su estado cuando ya fueron concretadas.</p>
+
+      <nav class="admin-panel-tabs" aria-label="Secciones del panel">
+        <a class="admin-panel-tab" href="admin-panel.html">Contenido e imágenes</a>
+        <a class="admin-panel-tab is-active" href="admin-reservas.html">Reservas</a>
+      </nav>
+    </div>
+
+    <a class="btn-outline-light admin-logout" href="admin-login.html">Cerrar sesión</a>
+  </section>
+
+  <section class="admin-wrap">
+    <section class="admin-section admin-section-full">
+      <div class="section-header">
+        <h2>Reservas guardadas</h2>
+        <p>Estos datos salen de la tabla <strong>reservas</strong>.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="reservation-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Fecha</th>
+              <th>Servicio</th>
+              <th>Personas</th>
+              <th>Notas</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>María Gómez</td>
+              <td>11 4567-8899</td>
+              <td>maria@email.com</td>
+              <td>2026-04-19</td>
+              <td>Cena</td>
+              <td>4</td>
+              <td>Mesa cerca de la pared</td>
+              <td>
+                <div class="reservation-status-cell">
+                  <span class="status-pill">pendiente</span>
+                  <form class="reservation-status-form" action="#" method="post">
+                    <select name="status" class="status-select" aria-label="Estado de la reserva">
+                      <option value="pendiente" selected>Pendiente</option>
+                      <option value="concretada">Concretada</option>
+                    </select>
+                    <button type="submit" class="btn-verde small-btn">Actualizar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Lucas Fernández</td>
+              <td>11 3344-2211</td>
+              <td>-</td>
+              <td>2026-04-20</td>
+              <td>Almuerzo</td>
+              <td>2</td>
+              <td>Aniversario</td>
+              <td>
+                <div class="reservation-status-cell">
+                  <span class="status-pill status-pill-complete">concretada</span>
+                  <form class="reservation-status-form" action="#" method="post">
+                    <select name="status" class="status-select" aria-label="Estado de la reserva">
+                      <option value="pendiente">Pendiente</option>
+                      <option value="concretada" selected>Concretada</option>
+                    </select>
+                    <button type="submit" class="btn-verde small-btn">Actualizar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Sofía Martínez</td>
+              <td>11 7788-9900</td>
+              <td>sofi@email.com</td>
+              <td>2026-04-23</td>
+              <td>Cena</td>
+              <td>6</td>
+              <td>Sin TACC para una persona</td>
+              <td>
+                <div class="reservation-status-cell">
+                  <span class="status-pill">pendiente</span>
+                  <form class="reservation-status-form" action="#" method="post">
+                    <select name="status" class="status-select" aria-label="Estado de la reserva">
+                      <option value="pendiente" selected>Pendiente</option>
+                      <option value="concretada">Concretada</option>
+                    </select>
+                    <button type="submit" class="btn-verde small-btn">Actualizar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <footer class="site-footer">
+    <p>© Cantina Chichilo de Buenos Aires · 1956 — 2026</p>
+  </footer>
+
+  <script src="public/js/site.js"></script>
+  <script src="public/js/admin.js"></script>
+</body>
+</html>

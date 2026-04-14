@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="page-header dark-header">
+    <div class="eyebrow muted-eyebrow">La nostra cucina</div>
+    <div class="sec-title light-title">La Carta</div>
+    <div class="sec-rule">
+      <div class="sec-rule-line dark-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line dark-line"></div>
+    </div>
+  </section>
+
+  <section class="menu-tabs" data-menu-tabs>
+    <% menuSections.forEach((section, index) => { %>
+      <button
+        type="button"
+        class="menu-tab <%= index === 0 ? 'active' : '' %>"
+        data-tab-target="<%= section.id %>"
+      >
+        <%= section.label %>
+      </button>
+    <% }) %>
+  </section>
+
+  <section class="menu-body">
+    <div class="menu-list">
+      <p class="menu-nota">Todo se prepara con ingredientes frescos del día. La pasta se amasa en el momento.</p>
+
+      <% menuSections.forEach((section, index) => { %>
+        <div class="menu-panel <%= index === 0 ? 'is-visible' : '' %>" data-tab-panel="<%= section.id %>">
+          <% section.items.forEach((item) => { %>
+            <article class="menu-entry">
+              <div class="me-left">
+                <div class="me-name">
+                  <%= item.name %>
+                  <% if (item.badge) { %>
+                    <span class="me-badge <%= item.badgeClass %>"><%= item.badge %></span>
+                  <% } %>
+                </div>
+                <div class="me-desc"><%= item.description %></div>
+              </div>
+              <div class="me-dots"></div>
+            </article>
+          <% }) %>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

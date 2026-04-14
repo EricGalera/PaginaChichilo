@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/header") %>
+  <%- include("partials/flash") %>
+
+  <section class="page-header dark-header">
+    <div class="eyebrow muted-eyebrow">La nostra storia</div>
+    <div class="sec-title light-title">Setenta años en La Paternal</div>
+    <div class="sec-rule">
+      <div class="sec-rule-line dark-line"></div>
+      <div class="sec-rule-text">&#10022;</div>
+      <div class="sec-rule-line dark-line"></div>
+    </div>
+    <p class="header-support-text">Una historia de familia, de cocina auténtica y de un barrio que vio crecer a la cantina.</p>
+  </section>
+
+  <section class="timeline">
+    <% timelineItems.forEach((item, index) => { %>
+      <article class="tl-item <%= index === timelineItems.length - 1 ? 'tl-item-last' : '' %>">
+        <div class="tl-yr">
+          <%= item.year %>
+          <div class="tl-dot"></div>
+        </div>
+        <div>
+          <div class="tl-h"><%= item.title %></div>
+          <p class="tl-p"><%= item.text %></p>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+
+  <%- include("partials/footer") %>
+  <script src="/js/site.js"></script>
+</body>
+</html>
